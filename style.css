@@ -1,0 +1,120 @@
+* {
+    box-sizing: border-box;
+}
+
+.container {
+    position: relative;
+    max-width: 1280px;
+    margin: 15px;
+
+}
+
+.scene {
+    margin: 50px;
+    display: block;
+    width: 100%;
+    height: auto;
+    user-select: none;
+    -webkit-user-drag: none;
+    -webkit-user-select: none;
+    border: 50px solid;
+    border-image-source: url("./resources/frame.png");
+    border-image-slice: 160;
+}
+
+.reset {
+    position: absolute;
+    left:50%;
+    top:105%;
+    width: 200px;
+    height: 50px;
+    transform: translate(-50%, -50%);
+    font-size: 30px;
+    font-family: "Times New Roman";
+    cursor: pointer;
+    background: gold;
+    border: 5px solid goldenrod;
+    border-radius: 5px;
+}
+
+.calendar-item {
+    position: absolute;
+    width: 60px;
+    height: 60px;
+    transform: translate(-50%, -50%);
+}
+
+.deco_old {
+    position: absolute;
+    top:0 ;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    visibility: hidden;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.door {
+    width: 60px;
+    height: 60px;
+    position: absolute;
+    cursor: pointer;
+    background-color: transparent;
+    border: 2px dashed rgb(22, 22, 22);
+    border-radius: 10px;
+    z-index: 0;
+    display: flex;
+    align-items: flex-start;
+    justify-content: flex-start;
+    font-size: 20px;
+}
+
+.calendar-item.opened .door{
+    background-color: white;
+    border: 2px dashed rgb(22, 22, 22);
+    color: transparent;
+}
+
+.calendar-item.opened .deco {
+    visibility: visible;
+}
+
+.deco{
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 60px;
+    height: 60px;
+    visibility: hidden;
+    cursor: pointer;
+    z-index: 1;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-user-drag: none;
+}
+
+.deco-image{
+    width: 100%;
+    height: 100%;
+    cursor: pointer;
+    object-fit: contain;
+}
+
+.resize {
+    position: absolute;
+    right: 5px;
+    bottom: 0;
+    width: 30%;
+    height: 30%;
+    cursor: nwse-resize;
+}
+
+
+.tree {
+    position: absolute;
+    left: calc(80%);
+    bottom: calc(-110%);
+    transform: scale(0.8);
+}

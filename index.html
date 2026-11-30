@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8"/>
+        <link rel="stylesheet" href="style.css"/>
+        <title>Calendrier</title>
+    </head>
+    <body style="background-image: url('./resources/blue-background.jpg');">
+        <div class="container">
+            <div class=painting>
+                <img class="scene" src="./resources/tableau_hiver.jpg" draggable = false>
+                <button class="reset"> Reset calendar </button>
+            </div>
+            <img class ="tree" src="./resources/tree-noBack.png">
+
+            <div class="calendar-item" data-id="day-1" style="left: 53%; top:85%">
+                <div class="deco" style="height:80px; width:80px">
+                    <img class="deco-image" src="./resources/deco/blueBall.png" draggable = false>
+                    <div class="resize"></div>
+                </div>
+                <div class="deco">
+                    <img class="deco-image" src="./resources/deco/pinkBall.png" draggable = false>
+                    <div class="resize"></div>
+                </div>
+                <button class="door", style="height:80px; width:80px">1</button>
+            </div>
+
+            <div class="calendar-item" data-id="day-2" style="left: 21%; top:60%">
+                <div class="deco">
+                    <img class="deco-image" id = 2 src="./resources/deco/dog.png" draggable = false>
+                    <div class="resize"></div>
+                </div>
+                <button class="door" style="align-items:flex-end; justify-content: flex-end;">2</button>
+            </div>
+            
+            <div class="calendar-item" data-id="day-3" style="left: 89%; top:69%">
+                <div class="deco" style="width:80px">
+                    <img class="deco-image" src="./resources/deco/guirlande.png" draggable = false>
+                    <div class="resize"></div>
+                </div>
+                <div class="deco" style="width:80px">
+                    <img class="deco-image" src="./resources/deco/guirlande.png" draggable = false>
+                    <div class="resize"></div>
+                </div>
+                <button class="door", style="color: white; width:80px; border:2px dashed rgb(255, 253, 253); justify-content:flex-end ;">3</button>
+            </div>
+
+            <div class="calendar-item" data-id="day-4" style="left: 23%; top:72%">
+                <div class="deco", style="height:100px">
+                    <img class="deco-image" id = 4 src="./resources/deco/trumpet.png" draggable = false>
+                    <div class="resize"></div>
+                </div>
+                <button class="door" style="height:100px; align-items: end;">4</button>
+            </div>
+
+            <div class="calendar-item" data-id="day-5" style="left: 75%; top:50%">
+                <div class="deco" style="height: 80px">
+                    <img class="deco-image" src="./resources/deco/feathers.png" draggable = false>
+                    <div class="resize"></div>
+                </div>
+                <button class="door" style="height:80px; justify-content: flex-end;">5</button>
+            </div>
+
+            <div class="calendar-item" data-id="day-6" style="left: 16%; top:32%">
+                <div class="deco">
+                    <img class="deco-image" src="./resources/deco/cheese.png" draggable = false>
+                    <div class="resize"></div>
+                </div>
+                <button class="door" style="color: white; border:2px dashed rgb(255, 253, 253)">6</button>
+            </div>
+
+            <div class="calendar-item" data-id="day-7" style="left: 50%; top:15%">
+                <div class="deco">
+                    <img class="deco-image" src="./resources/deco/cheese.png" draggable = false>
+                    <div class="resize"></div>
+                </div>
+                <button class="door">7</button>
+            </div>
+
+            <div class="calendar-item" data-id="day-8" style="left: 62%; top:86%">
+                <div class="deco" style="height:80px; width:80px">
+                    <img class="deco-image" src="./resources/deco/orangeBall.png" draggable = false>
+                    <div class="resize"></div>
+                </div>
+                <div class="deco" style="height:80px; width:80px">
+                    <img class="deco-image" src="./resources/deco/greenBall.png" draggable = false>
+                    <div class="resize"></div>
+                </div>
+                <button class="door" style="height:80px; width:80px">8</button>
+            </div>
+
+            <div class="calendar-item" data-id="day-9" style="left: 39%; top:47%">
+                <div class="deco" style="height:70px; width:90px">
+                    <img class="deco-image" src="./resources/deco/horse.png" draggable = false>
+                    <div class="resize"></div>
+                </div>
+                <button class="door" style="height:70px; width:90px">9</button>
+            </div>
+
+            <div class="calendar-item" data-id="day-10" style="left: 20%; top:12%">
+                <div class="deco" style="height:80px; width:80px">
+                    <img class="deco-image" src="./resources/deco/star.png" draggable = false>
+                    <div class="resize"></div>
+                </div>
+                <button class="door" style="height:80px; width:80px">10</button>
+            </div>
+
+            <div class="calendar-item" data-id="day-11" style="left: 80%; top:88%">
+                <div class="deco" style="height:50px; width:50px">
+                    <img class="deco-image" src="./resources/deco/black-lotus.png" draggable = false>
+                    <div class="resize"></div>
+                </div>
+                <button class="door" style="font-size: 12px; height:50px; width:50px">11</button>
+            </div>
+
+            <div class="calendar-item" data-id="day-12" style="left: 37%; top:61%">
+                <div class="deco" style="height:51px; width:51px">
+                    <img class="deco-image" src="./resources/deco/goose.png" draggable = false>
+                    <div class="resize"></div>
+                </div>
+                <button class="door" style="height:51px; width:51px; font-size: 12px; justify-content:flex-end">12</button>
+            </div>
+
+            <div class="calendar-item" data-id="day-13" style="left: 83%; top:45%">
+                <div class="deco" style="height:51px; width:40px">
+                    <img class="deco-image" src="./resources/deco/bougie.png" draggable = false>
+                    <div class="resize"></div>
+                </div>
+                <button class="door" style="height:51px; width:40px; font-size: 12px; justify-content:flex-end;color: white; border:2px dashed rgb(255, 253, 253) ">13</button>
+            </div>
+
+            <div class="calendar-item" data-id="day-14" style="left: 57%; top:35%">
+                <div class="deco" style="height: 75px; width:90px">
+                    <img class="deco-image" src="./resources/deco/flag.png" draggable = false>
+                    <div class="resize"></div>
+                </div>
+                <button class="door" style="height: 75px; width:90px">14</button>
+            </div>
+
+            <div class="calendar-item" data-id="day-15" style="left: 40%; top:83%">
+                <div class="deco" style="height:110px; width:60px">
+                    <img class="deco-image" src="./resources/deco/jesus.png" draggable = false>
+                    <div class="resize"></div>
+                </div>
+                <button class="door", style=" height:110px; width:60px; align-items:flex-end; justify-content: flex-end;">15</button>
+            </div>
+
+            <div class="calendar-item" data-id="day-16" style="left: 77%; top:9%">
+                <div class="deco" style="height:40px; width:40px">
+                    <img class="deco-image" src="./resources/deco/egg.png" draggable = false>
+                    <div class="resize"></div>
+                </div>
+                <button class="door" style="font-size: 10px; height: 40px; width:40px; align-items: flex-end; justify-content: flex-end;">16</button>
+            </div>
+
+            <div class="calendar-item" data-id="day-17" style="left: 40.7%; top:41%">
+                <div class="deco" style="height:40px; width:40px">
+                    <img class="deco-image" src="./resources/deco/mtg-guay.png" draggable = false>
+                    <div class="resize"></div>
+                </div>
+                <button class="door" style="height:40px; width:40px; justify-content: flex-end; font-size: 12px">17</button>
+            </div>
+
+            <div class="calendar-item" data-id="day-18" style="left: 92.5%; top:26.5%">
+                <div class="deco" style="height:40px; width:40px">
+                    <img class="deco-image" src="" draggable = false>
+                    <div class="resize"></div>
+                </div>
+                <button class="door" style="height:40px; width:40px; justify-content: flex-end; font-size: 12px">18</button>
+            </div>
+
+            <div class="calendar-item" data-id="day-19" style="left: 58%; top:72%">
+                <div class="deco" style="height:80px; width:120px">
+                    <img class="deco-image" src="./resources/deco/greenBall.png" draggable = false>
+                    <div class="resize"></div>
+                </div>
+                <button class="door" style="height:80px; width:120px">19</button>
+            </div>
+
+            <div class="calendar-item" data-id="day-20" style="left: 37%; top:67%">
+                <div class="deco" style="height:90px; width:50px">
+                    <img class="deco-image" src="./resources/deco/goose.png" draggable = false>
+                    <div class="resize"></div>
+                </div>
+                <button class="door" style="height:90px; width:50px; font-size: 12px;">20</button>
+            </div>
+
+            <div class="calendar-item" data-id="day-21" style="left: 51.5%; top:56%">
+                <div class="deco" style="height:90px; width:90px">
+                    <img class="deco-image" src="./resources/deco/greenBall.png" draggable = false>
+                    <div class="resize"></div>
+                </div>
+                <button class="door" style="color: white; border:2px dashed white; height:90px; width:90px">21</button>
+            </div>
+
+            <div class="calendar-item" data-id="day-22" style="left: 88%; top:54%">
+                <div class="deco" style="height:120px; width:80px">
+                    <img class="deco-image" src="./resources/deco/guirlande.png" draggable = false>
+                    <div class="resize"></div>
+                </div>
+                <button class="door" style="height: 120px; width: 80px; align-items: flex-end;">22</button>
+            </div>
+
+            <div class="calendar-item" data-id="day-23" style="left: 48%; top:45%">
+                <div class="deco" style="height:80px; width:240px">
+                    <img class="deco-image" src="./resources/deco/greenBall.png" draggable = false>
+                    <div class="resize"></div>
+                </div>
+                <button class="door" style="height:80px; width:240px">23</button>
+            </div>
+
+        </div>
+        <script src="main.js"></script>
+    </body>
+
+</html>
