@@ -13,35 +13,42 @@ reset.addEventListener("click", () => {
 document.querySelectorAll(".calendar-item").forEach((item) => {
     const door = item.querySelector(".door");
     const state = saved[item.dataset.id];
-    const deco = item.querySelector(".deco");
-    
+
     if (state) {
         item.classList.toggle("opened", state.opened);
-        deco.style.left = `${state.left}px`;
-        deco.style.top = `${state.top}px`;
-        deco.style.width = `${state.width}px`;
-        deco.style.height = `${state.height}px`;
+
+        const decos = item.querySelectorAll(".deco");
+        const decoStates = state.decos ?? [state];
+
+        decoStates.forEach((decoState, index) => {
+            const deco = decos[index];
+            if (!deco) return;
+
+            deco.style.left = `${decoState.left}px`;
+            deco.style.top = `${decoState.top}px`;
+            deco.style.width = `${decoState.width}px`;
+            deco.style.height = `${decoState.height}px`;
+        });
     }
 
     door.addEventListener("click", () => {
         item.classList.toggle("opened");
-    saveState(item)
+        saveState(item);
     });
 });
 
 function saveState(item) {
-    const deco = item.querySelector(".deco");
-    
     saved[item.dataset.id] = {
-    opened: item.classList.contains("opened"),
-    left: deco.offsetLeft,
-    top: deco.offsetTop,
-    width: deco.offsetWidth,
-    height: deco.offsetHeight
-    }
+        opened: item.classList.contains("opened"),
+        decos: [...item.querySelectorAll(".deco")].map((deco) => ({
+            left: deco.offsetLeft,
+            top: deco.offsetTop,
+            width: deco.offsetWidth,
+            height: deco.offsetHeight
+        }))
+    };
 
-    localStorage.setItem("calendar-state", JSON.stringify(saved))
-
+    localStorage.setItem("calendar-state", JSON.stringify(saved));
 }
 
 
