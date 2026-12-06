@@ -98,7 +98,7 @@
 .deco-image{
     width: 100%;
     height: 100%;
-    cursor: pointer;
+    cursor: grab;
     object-fit: contain;
 }
 
@@ -109,6 +109,15 @@
     width: 30%;
     height: 30%;
     cursor: nwse-resize;
+}
+
+.rotate {
+    position: absolute;
+    top: 5px;
+    width: 30%;
+    height: 30%;
+    cursor: wait;
+
 }
 
 

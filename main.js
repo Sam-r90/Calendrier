@@ -22,12 +22,15 @@ document.querySelectorAll(".calendar-item").forEach((item) => {
 
         decoStates.forEach((decoState, index) => {
             const deco = decos[index];
+            const angle = decoState.angle ?? 0;
             if (!deco) return;
 
             deco.style.left = `${decoState.left}px`;
             deco.style.top = `${decoState.top}px`;
             deco.style.width = `${decoState.width}px`;
             deco.style.height = `${decoState.height}px`;
+            deco.dataset.angle = angle;
+            deco.style.transform = `rotate(${angle}deg)`;
         });
     }
 
@@ -44,7 +47,8 @@ function saveState(item) {
             left: deco.offsetLeft,
             top: deco.offsetTop,
             width: deco.offsetWidth,
-            height: deco.offsetHeight
+            height: deco.offsetHeight,
+            angle: Number(deco.dataset.angle || 0)
         }))
     };
 
@@ -73,6 +77,7 @@ document.querySelectorAll(".deco-image").forEach((decoImage) => {
 
         deco.style.left = `${deco.offsetLeft + changeX}px`;
         deco.style.top = `${deco.offsetTop + changeY}px`;
+        decoImage.style.cursor = "grabbing";
 
         startX = event.clientX;
         startY = event.clientY;
@@ -80,6 +85,7 @@ document.querySelectorAll(".deco-image").forEach((decoImage) => {
 
     function mouseUp() {
         document.removeEventListener("mousemove", mouseMove);
+        decoImage.style.cursor = "grab";
         saveState(deco.closest(".calendar-item"));
     }
 });
@@ -130,3 +136,42 @@ document.querySelectorAll(".resize").forEach((resize) => {
     }
 });
 
+// -------------------------------------------------------------- //
+
+document.querySelectorAll(".rotate").forEach((rotate) => {
+    const deco = rotate.parentElement;
+    let startPointerAngle = 0;
+    let startRotation = 0;
+
+    function pointerAngle(event) {
+        const rect = deco.getBoundingClientRect();
+        const centerX = rect.left + rect.width / 2;
+        const centerY = rect.top + rect.height / 2;
+
+        return Math.atan2(
+            event.clientY - centerY,
+            event.clientX - centerX
+        ) * 180 / Math.PI;
+    }
+
+    rotate.addEventListener("mousedown", (event) => {
+        event.preventDefault();
+
+        startPointerAngle = pointerAngle(event);
+        startRotation = Number(deco.dataset.angle || 0);
+
+        document.addEventListener("mousemove", mouseMove);
+        document.addEventListener("mouseup", mouseUp, { once: true });
+    });
+
+    function mouseMove(event) {
+        const angle = startRotation + pointerAngle(event) - startPointerAngle;
+        deco.dataset.angle = angle;
+        deco.style.transform = `rotate(${angle}deg)`;
+    }
+
+    function mouseUp() {
+        document.removeEventListener("mousemove", mouseMove);
+        saveState(deco.closest(".calendar-item"));
+    }
+});
